@@ -10,6 +10,7 @@ export function formatCurrency(amount: number): string {
     style: 'currency',
     currency: 'SAR',
     minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   }).format(amount)
 }
 
@@ -49,4 +50,8 @@ export function getWhatsAppLink(phone: string, message?: string): string {
   const cleanPhone = phone.replace(/\D/g, '')
   const encodedMessage = message ? encodeURIComponent(message) : ''
   return `https://wa.me/${cleanPhone}${message ? `?text=${encodedMessage}` : ''}`
+}
+
+export function getTelLink(phone: string): string {
+  return `tel:${phone}`
 }

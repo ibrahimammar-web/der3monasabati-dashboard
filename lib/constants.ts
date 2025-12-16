@@ -39,3 +39,15 @@ export const LEAD_SOURCES = [
   { value: 'referral', label: 'إحالة' },
   { value: 'repeat', label: 'عميل سابق' },
 ] as const
+
+export const PAYMENT_METHODS = [
+  { value: 'cash', label: 'نقدي' },
+  { value: 'bank_transfer', label: 'تحويل بنكي' },
+  { value: 'stc_pay', label: 'STC Pay' },
+  { value: 'card', label: 'بطاقة' },
+  { value: 'apple_pay', label: 'Apple Pay' },
+  { value: 'tabby', label: 'تابي' },
+  { value: 'tamara', label: 'تمارا' },
+] as const
+
+export const VAT_RATE = 0.15 // 15% Saudi VAT
