@@ -31,20 +31,11 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Allow login page and API routes without authentication
-  if (
-    request.nextUrl.pathname.startsWith('/login') ||
-    request.nextUrl.pathname.startsWith('/api') ||
-    request.nextUrl.pathname.startsWith('/_next')
-  ) {
-    return supabaseResponse
-  }
+  // Public paths that don't require authentication
+  const publicPaths = ['/login', '/api']
+  const isPublicPath = publicPaths.some(path => request.nextUrl.pathname.startsWith(path))
 
-  // Redirect to login if not authenticated and trying to access protected route
-  if (
-    !user &&
-    !request.nextUrl.pathname.startsWith('/login')
-  ) {
+  if (!user && !isPublicPath) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
